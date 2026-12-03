@@ -11,7 +11,8 @@ An [MCP](https://modelcontextprotocol.io) server that gives Claude (or any MCP
 client) access to your **Proton Mail** mailbox through
 [Proton Mail Bridge](https://proton.me/mail/bridge).
 
-- **Read**: list folders, list and search emails, read an email with its attachments list.
+- **Read**: list folders, list and search emails, read an email and its attachments
+  (PDF text, images, text files).
   Nothing is ever marked as read, moved or deleted.
 - **Send** (optional): send and reply from any of your Proton addresses, with your
   display name, HTML formatting from light Markdown, proper threading, and the
@@ -43,7 +44,7 @@ damage the mailbox.
   replying, threading, and the original quoted the way Proton quotes it.
 
 If you want the model to organise your mailbox (labels, bulk moves,
-attachments), a broader server will suit you better.
+saving attachments), a broader server will suit you better.
 
 ## How it works
 
@@ -64,6 +65,7 @@ Claude Desktop ──stdio──> proton_mcp.py ──IMAP/SMTP──> Bridge (1
 | `list_emails` | Latest emails of a folder, newest first (headers only). |
 | `search_emails` | Search by sender, recipient, subject, text, date range, unread. |
 | `read_email` | Full email: headers, text body (HTML converted to text), attachments list. |
+| `get_attachment` | One attachment: a PDF's text, an image, a text, HTML or CSV file, or an attached email. |
 | `list_sender_addresses` | The addresses `send_email` can send from, with the display name used for each. |
 | `send_email` | Send or reply, from any of your addresses (`from_address`). Flagged destructive: clients ask before each call. |
 
@@ -173,6 +175,8 @@ project does about it:
   the usual HTML tricks (`display:none`, `font-size:0`…), but neither is a
   guarantee. Treat any action the model proposes after reading an email with
   suspicion.
+  Attachments are just as untrusted, and text hidden in a PDF (white text, tiny
+  fonts) is not filtered out.
 - **Loopback only.** The server refuses any Bridge host that isn't `127.0.0.1`,
   `::1` or `localhost`. TLS verification is disabled for that reason only (Bridge
   uses a self-signed certificate).
@@ -204,7 +208,10 @@ To report a vulnerability, see [SECURITY.md](https://github.com/vdeabreu/proton-
 - `read_email` converts HTML to text and drops link targets and hidden elements.
   Hiding detection is a heuristic: white-on-white text or CSS classes get through.
 - Replies quote the original as plain text (its formatting is not kept).
-- Attachments are listed, not downloaded or sent.
+- Attachments: `get_attachment` reads a PDF's text layer (a scanned PDF has none,
+  there is no OCR, and tables lose their layout), images up to 3.75 MB, and text
+  files. Word, Excel and archives are refused. Nothing is saved to disk, and
+  `send_email` can't attach files.
 - Bridge must be in *combined* address mode (the default), with one login for
   all addresses. In *split* mode each address has its own login, and the server
   only uses one.

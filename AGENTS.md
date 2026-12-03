@@ -82,6 +82,10 @@ README: keep it.
 - **Email content is untrusted.** It can carry prompt injection. `_TextExtractor`
   drops hidden HTML (display:none, font-size:0, `hidden`…); don't add features
   that act on instructions found in a message.
+- **Attachments are parsed in memory, with limits.** `get_attachment` never writes
+  to disk. PDFs go through pypdf (its decompression limits stay on, at most
+  `MAX_PDF_PAGES` pages), images over `MAX_IMAGE_BYTES` are refused, and any
+  other type is refused rather than passed on raw.
 - **Remote hardening.** The HTTP server listens on loopback behind a reverse proxy
   (`_check_listen_host`); OAuth registration only accepts the claude.ai callback
   URLs; the login page sends anti-framing headers. Logs record tool names and
