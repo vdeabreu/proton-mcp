@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "Victor De Abreu" }]
 requires-python = ">=3.12"
-dependencies = ["mcp==2.3.0"]
+dependencies = ["mcp==2.3.0", "pypdf==7.2.0"]
 keywords = ["mcp", "mcp-server", "proton-mail", "protonmail", "proton-bridge", "email", "claude"]
 classifiers = [
     "Development Status :: 4 - Beta",

@@ -150,4 +150,4 @@ def test_send_enabled_by_default_locally():
 def test_send_can_be_disabled_locally():
     names = _tool_names({"PROTON_ENABLE_SEND": "false"})
     assert "send_email" not in names
-    assert {"list_folders", "list_emails", "search_emails", "read_email"} <= set(names)
+    assert {"list_folders", "list_emails", "search_emails", "read_email", "get_attachment"} <= set(names)

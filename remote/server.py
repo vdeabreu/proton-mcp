@@ -95,7 +95,7 @@ def audited(fn):
     return wrapper
 
 
-for _fn in (core.list_folders, core.list_emails, core.search_emails, core.read_email):
+for _fn in (core.list_folders, core.list_emails, core.search_emails, core.read_email, core.get_attachment):
     mcp.tool(annotations=core.READ_ONLY)(audited(_fn))
 if ENABLE_SEND:
     mcp.tool(annotations=core.READ_ONLY)(audited(core.list_sender_addresses))
