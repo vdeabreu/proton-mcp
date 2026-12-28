@@ -1,5 +1,5 @@
 # Base image pinned by digest (the tag is on the FROM line); Dependabot proposes updates.
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 WORKDIR /app
 RUN pip install --no-cache-dir "mcp==2.3.0" "pypdf==7.4.1" "uvicorn==0.54.0" \
     && useradd -u 1000 -m app && mkdir /data && chown app /data
